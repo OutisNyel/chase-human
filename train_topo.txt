@@ -1,0 +1,11 @@
+# 训练时进程结构与环境调用
+
+native_train.multiprocessing.Process 启动 learner 和 aisrv(ai server)
+learner 训练
+aisrv 推理 + 基础服务
+
+aisrv 进程
+ └─ workflow 线程（共 env-count 个）
+     └─ 训练 workflow（code/ 下的算法代码）调用 env.reset() / env.step()
+         └─ ChaseNativeEnv（native\chase_native_env.py）
+             └─ ChaseGameCore（纯 Python 游戏模拟）

@@ -1,0 +1,59 @@
+(env_reward, env_obs) = step()
+
+env_obs
+  +-- observation as O
+  |   +-- frame_state as F
+  |   +-- env_info    as E
+  |   +-- map_info
+  |   +-- ...
+  |
+  +-- extra_info  as X
+
+(x, z) = Pos: (int, int) # 绝对坐标
+x 向右 →
+(0,0) ─────────────── (127,0)
+  │                       │
+  ↓                       ↓ z 向下
+(0,127) ───────────── (127,127)
+
+F.heroes.pos: Pos
+        .flash_cooldown
+        .buff_remain_time
+
+F.monsters: MonsterState[]
+Monsterstate.is_in_view: bool/int
+            .pos       : Pos
+            .speed     : int
+
+            .hero_relative_direction: int # 8 方向 + 重叠 + 无效
+            .hero_l2_distance       : int # 6 个位置桶
+
+            .monster_id      : int
+            .start_pos       : Pos
+            .monster_interval: int # 怪物加入间隔
+
+F.organs[]
+organs.sub_type               : int # 宝箱 or 加速
+      .config_id              : int # 第几个
+      .status                 : int # 1 -> available
+      .pos                    : Pos
+      .hero_relative_direction: int
+      .hero_l2_distance       : int
+
+
+O.map_info: int[21][21] # 1 -> road, 0 -> barrier
+
+env_reward.reward: float
+
+E.total_score # v0 只用了这个
+ .step_score
+ .treasure_score
+ .treasure_collected
+ ...
+
+env_obs.terminated: bool # v0 +10
+       .truncated : bool # v0 -10
+
+X.result_code
+ .result_message
+ ...
