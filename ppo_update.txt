@@ -1,0 +1,8 @@
+现有奖励设计是怎么样的？
+现有ppo是怎么设计的？
+现有critic-act网路是怎么设计的？
+
+feature processor 调用完就出了奖励，至于还有没有其他的奖励则未知
+- [ ] 奖励在 critc-act model 中的路径
+
+当前是按照 episode 算 Advantage
